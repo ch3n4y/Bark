@@ -255,13 +255,15 @@ struct CircularProgressView: View {
         ZStack {
             Circle()
                 .stroke(trackColor, lineWidth: strokeWidth)
-            Circle()
-                .trim(from: 0, to: clamped)
-                .stroke(
-                    fillStyle,
-                    style: StrokeStyle(lineWidth: strokeWidth, lineCap: .round)
-                )
-                .rotationEffect(.degrees(-90))
+            if clamped > 0 {
+                Circle()
+                    .trim(from: 0, to: clamped)
+                    .stroke(
+                        fillStyle,
+                        style: StrokeStyle(lineWidth: strokeWidth, lineCap: .round)
+                    )
+                    .rotationEffect(.degrees(-90))
+            }
         }
         .frame(width: size, height: size)
     }
